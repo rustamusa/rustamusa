@@ -1788,6 +1788,42 @@ html:has(dialog.vplay[open]){overflow:hidden}
 }
 @media (max-width:359px){.dz-vrail li{flex-basis:60%}}
 @media (prefers-reduced-motion:reduce){.dz-hgo{transition:none}}
+/* v21 (12/2): big carousels for the tools: picture, then its name; a tap opens the picture viewer */
+.fcs{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(34px,4.4vw,56px);margin-top:clamp(30px,3.6vw,46px)}
+.fcs > *{min-width:0}
+.fc{scroll-margin-top:84px}
+.fc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.fc-head h2{margin:0;font:650 clamp(1.5rem,2.4vw,2rem)/1.1 var(--sans);letter-spacing:-.03em;color:var(--on)}
+.fc-head p{margin:6px 0 0;max-width:56ch;font:400 1rem/1.45 var(--sans);color:var(--on-2)}
+.fc-nav{display:flex;align-items:center;gap:8px;flex:none}
+.fc-count{min-width:3.6em;text-align:center;font:600 1rem/1 var(--sans);color:var(--on-2);font-variant-numeric:tabular-nums}
+.fc-prev,.fc-next{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:var(--gl);box-shadow:var(--gl-top);color:var(--on);cursor:pointer;transition:opacity .2s}
+.fc-prev svg,.fc-next svg{width:16px;height:16px}
+.fc-prev:disabled,.fc-next:disabled{opacity:.3;cursor:default}
+.fc-prev:focus-visible,.fc-next:focus-visible,.fc-pic:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.fc-track{display:flex;gap:16px;margin:0 -4px;padding:4px 4px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;outline:none}
+.fc-track::-webkit-scrollbar{display:none}
+.fc-track:focus-visible{box-shadow:0 0 0 2px var(--glow);border-radius:18px}
+.fc-slide{flex:0 0 min(64%,760px);min-width:0;margin:0;scroll-snap-align:start}
+.fc-pic{display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--page-lo);box-shadow:0 0 0 1px rgba(255,255,255,.08);cursor:zoom-in}
+.fc-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
+.fc-pic:hover img{transform:scale(1.025)}
+.fc-pic{position:relative}
+.fc-pic.fit{background:#0e0a12}
+.fc-pic.fit::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(22px) saturate(1.1) brightness(.5)}
+.fc-pic.fit img{position:relative;object-fit:contain}
+.fc-slide figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:12px}
+.fc-slide figcaption b{font:650 1.125rem/1.3 var(--sans);letter-spacing:-.015em;color:var(--on)}
+.fc-slide figcaption span{font:400 1rem/1.4 var(--sans);color:var(--on-2)}
+.fc-n{display:inline-grid;place-items:center;align-self:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--glow);color:#1c1018;font:700 1rem/1 var(--sans);font-style:normal}
+@media (max-width:900px){
+  .fc-slide{flex-basis:88%}
+  .fc-head{align-items:flex-start}
+  .fc-prev,.fc-next{display:none}
+  .fc-count{min-width:0;padding-top:4px}
+}
+@media (prefers-reduced-motion:reduce){.fc-track{scroll-behavior:auto}.fc-pic img{transition:none}}
+@media print{.fc-nav{display:none!important}.fc-track{overflow:visible;flex-wrap:wrap}.fc-slide{flex-basis:calc(50% - 8px);break-inside:avoid}.fc-pic{box-shadow:none}}
 </style>
 <noscript><style>.deck > .bz{position:relative!important;visibility:visible!important;margin-bottom:28px}
 </style></noscript>

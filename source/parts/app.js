@@ -491,3 +491,18 @@ wire($('#shopform'), $('#shopmsg'), ['name', 'contact'], d => ({ name: d.get('na
   d.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (history.state && history.state.vp) history.back(); });
   addEventListener('popstate', () => { if (d.open && !(history.state && history.state.vp)) d.close(); });
 })();
+
+/* v21 (12/2): the big carousels. Native scrolling with snap points; the buttons and the count follow it;
+   a picture opens the picture viewer with every picture of its carousel. */
+document.querySelectorAll('.fc').forEach(fc => {
+  const tr = fc.querySelector('.fc-track'), sl = [...tr.children], pv = fc.querySelector('.fc-prev'), nx = fc.querySelector('.fc-next'), ct = fc.querySelector('.fc-count');
+  const at = () => { const x = tr.scrollLeft, o = sl[0].offsetLeft; let k = 0, best = Infinity; sl.forEach((s, i) => { const d = Math.abs(s.offsetLeft - o - x); if (d < best) { best = d; k = i; } }); return k; };
+  const go = i => { i = Math.max(0, Math.min(sl.length - 1, i)); tr.scrollTo({ left: sl[i].offsetLeft - sl[0].offsetLeft }); };
+  let raf = 0; const paint = () => { raf = 0; const k = at(), end = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+    if (ct) ct.textContent = (end ? sl.length : k + 1) + ' / ' + sl.length; if (pv) pv.disabled = tr.scrollLeft < 4; if (nx) nx.disabled = end; };
+  tr.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true }); addEventListener('resize', paint);
+  if (pv) pv.addEventListener('click', () => go(at() - 1)); if (nx) nx.addEventListener('click', () => go(at() + 1));
+  const list = sl.map(s => ({ k: s.dataset.k, cap: s.querySelector('figcaption b').textContent, w: +s.dataset.w, h: +s.dataset.h }));
+  sl.forEach((s, i) => s.querySelector('.fc-pic').addEventListener('click', () => openLB(list, i)));
+  paint();
+});
