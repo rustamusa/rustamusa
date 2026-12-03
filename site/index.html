@@ -414,6 +414,14 @@ figcaption.note,.cap{text-transform:none;letter-spacing:.01em;font-size:.9rem}
 /* ---------- what the owners say ---------- */
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .words.vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cv .lede{max-width:62ch;margin-top:12px}
+.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2.4vw,28px)}
+.cv-item{padding:clamp(18px,2.2vw,26px);border-radius:var(--r);background:var(--gl,var(--well));box-shadow:var(--gl-top,none);min-width:0}
+.cv-item h3{font:650 1.15rem/1.25 var(--sans);letter-spacing:-.02em;color:var(--on);margin:0 0 10px}
+.cv-item ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font:400 1rem/1.45 var(--sans);color:var(--on-2)}
+.cv-item p{margin:0;font:400 1rem/1.5 var(--sans);color:var(--on-2)}
+.cv-item .cv-out{margin-top:12px;color:var(--on);font-weight:500}
+@media (max-width:640px){.cv-grid{grid-template-columns:minmax(0,1fr)}}
 .vals-h{font:var(--t-h2,600 1.6rem/1.15 var(--sans));letter-spacing:-.03em;margin:clamp(36px,4.5vw,60px) 0 clamp(16px,2vw,24px)}
 .vals .word-big{font-size:clamp(1.2rem,1.7vw,1.5rem)!important}
 .word{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,2.2vw,26px);border-radius:var(--r);border:1px solid var(--rule);background:var(--well);min-width:0}
@@ -2264,6 +2272,22 @@ html:has(dialog.vplay[open]){overflow:hidden}
   
   
 
+  <!-- ---------- resume ---------- -->
+  <section class="sec tight" id="resume"><div class="wrap cv">
+    <h2 class="h2">Resume</h2>
+    <p class="lede">Sales manager and designer at a Brooklyn kitchen showroom. I have used different AI tools for about three years, and this year the work moved to a new level: AI is now part of daily work in four New York businesses, and each team runs it themselves.</p>
+    <div class="cv-grid">
+      <div class="cv-item"><h3>NY Kitchen &amp; Home Design Center, Brooklyn</h3><ul><li>3D kitchen design app: the render, the price and the invoice come from one model</li><li>Online kitchen and countertop builder for customers</li><li>Door quote pages and an AI assistant on the website</li><li>Sales CRM, with AI drafted replies, estimates and invoices that a person checks before they go out</li><li>Three company websites and social media, kept updated</li></ul><p class="cv-out">A priced kitchen with a render now takes minutes instead of days.</p></div>
+      <div class="cv-item"><h3>Strike Force, two indoor game venues on Long Island and in New Jersey</h3><ul><li>AI assistants on both websites that work out party prices online</li><li>Holiday tickets that go live on schedule</li><li>Ticket codes emailed automatically on payment</li><li>Both sites kept updated and improving</li></ul><p class="cv-out">Customers get party prices online at any hour.</p></div>
+      <div class="cv-item"><h3>CNS Elevator Cabs</h3><ul><li>Full approval drawing sets from one 3D model</li><li>Weights calculated with every set</li><li>A 3D walk-through for the client</li></ul><p class="cv-out">A drawing change goes back the same day.</p></div>
+      <div class="cv-item"><h3>L-Construction Group</h3><ul><li>Website and six social channels, built from zero</li><li>Job-site video, shot and edited in-house</li><li>Ads setup, in progress now</li></ul><p class="cv-out">The company now gets found online.</p></div>
+    </div>
+    <div class="cv-grid cv-two">
+      <div class="cv-item"><h3>Training</h3><p>I teach each team in person at the showroom, the game venues and the cab maker, so they run the tools day to day. Three Anthropic Academy certificates.</p></div>
+      <div class="cv-item"><h3>Tools</h3><p>Claude, ChatGPT, website platforms and plugins, 3D design, AutoCAD files, video on a Sony FX30.</p></div>
+    </div>
+  </div></section>
+
   <!-- ---------- video (shows once clips are added in the script) ---------- -->
   <section class="sec tight" id="reel" hidden><div class="wrap">
     <div class="reel-head">
@@ -2730,7 +2754,7 @@ document.addEventListener('keydown', e => { if (!sheet.classList.contains('on'))
 /* ---------- pages and anchors ---------- */
 const VIEWS = ['home', 'withai', 'teaching', 'feedback', 'about', 'design', 'nykhdc', 'cns', 'strikeforce', 'lconstruction'];
 const OLD = { best: 'fixes', services: 'ai-edge', work: 'fixes', pages: 'nykhdc', builder: 'nykhdc', where: 'contact', skills: 'ai-edge', 'contact-home': 'contact', volunteer: 'me-sec', firstday: 'how', what: 'fixes', loop: 'fixes', c1: 'nykhdc', c2: 'cns', c3: 'nykhdc', c4: 'strikeforce', c5: 'lconstruction', c6: 'fixes', stage: 'nykhdc', words: 'words' };
-const NAV = { cover: 'fixes', results: 'fixes', nykhdc: 'fixes', cns: 'fixes', strikeforce: 'fixes', lconstruction: 'fixes', design: 'fixes', 'me-sec': 'about', withai: 'ai-edge', 'ai-care': 'ai-edge', teaching: 'how', workshop: 'how', feedback: 'words', 'review-sec': 'words', review: 'words', faq: 'about', contact: 'about' };
+const NAV = { cover: 'fixes', results: 'fixes', nykhdc: 'fixes', cns: 'fixes', strikeforce: 'fixes', lconstruction: 'fixes', design: 'fixes', 'me-sec': 'about', resume: 'about', withai: 'ai-edge', 'ai-care': 'ai-edge', teaching: 'how', workshop: 'how', feedback: 'words', 'review-sec': 'words', review: 'words', faq: 'about', contact: 'about' };
 function mark(id){ const k = NAV[id] || id; $$('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 /* a link is a view (#cns) or any section inside a view (#faq opens About and scrolls there).
    Every page has its own title. Back and Forward return to the place the visitor left. */

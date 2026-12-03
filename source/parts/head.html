@@ -414,6 +414,14 @@ figcaption.note,.cap{text-transform:none;letter-spacing:.01em;font-size:.9rem}
 /* ---------- what the owners say ---------- */
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .words.vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cv .lede{max-width:62ch;margin-top:12px}
+.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2.4vw,28px)}
+.cv-item{padding:clamp(18px,2.2vw,26px);border-radius:var(--r);background:var(--gl,var(--well));box-shadow:var(--gl-top,none);min-width:0}
+.cv-item h3{font:650 1.15rem/1.25 var(--sans);letter-spacing:-.02em;color:var(--on);margin:0 0 10px}
+.cv-item ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font:400 1rem/1.45 var(--sans);color:var(--on-2)}
+.cv-item p{margin:0;font:400 1rem/1.5 var(--sans);color:var(--on-2)}
+.cv-item .cv-out{margin-top:12px;color:var(--on);font-weight:500}
+@media (max-width:640px){.cv-grid{grid-template-columns:minmax(0,1fr)}}
 .vals-h{font:var(--t-h2,600 1.6rem/1.15 var(--sans));letter-spacing:-.03em;margin:clamp(36px,4.5vw,60px) 0 clamp(16px,2vw,24px)}
 .vals .word-big{font-size:clamp(1.2rem,1.7vw,1.5rem)!important}
 .word{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,2.2vw,26px);border-radius:var(--r);border:1px solid var(--rule);background:var(--well);min-width:0}
