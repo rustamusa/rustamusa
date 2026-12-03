@@ -471,9 +471,23 @@ wire($('#shopform'), $('#shopmsg'), ['name', 'contact'], d => ({ name: d.get('na
   pv.addEventListener('click', () => go(at() - 1)); nx.addEventListener('click', () => go(at() + 1));
   dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
   paint();
-  const rail = document.querySelector('.dz-rail'), rp = document.querySelector('.dz-rp'), rn = document.querySelector('.dz-rn'); if (!rail) return;
-  const rpaint = () => { rp.disabled = rail.scrollLeft < 4; rn.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; };
-  rail.addEventListener('scroll', () => requestAnimationFrame(rpaint), { passive: true }); addEventListener('resize', rpaint);
-  rp.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * .9 })); rn.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * .9 }));
-  rpaint();
+  /* every row scrolls with its own two buttons; a row that fits hides them */
+  document.querySelectorAll('.dz-row').forEach(row => { const rail = row.querySelector('.dz-rail'), rp = row.querySelector('.dz-rp'), rn = row.querySelector('.dz-rn'); if (!rail || !rp || !rn) return;
+    const rpaint = () => { rp.disabled = rail.scrollLeft < 4; rn.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; row.classList.toggle('fits', rail.scrollWidth <= rail.clientWidth + 4); };
+    rail.addEventListener('scroll', () => requestAnimationFrame(rpaint), { passive: true }); addEventListener('resize', rpaint);
+    rp.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * .9 })); rn.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * .9 }));
+    rpaint(); });
+})();
+
+/* v20 (12/2): a clip opens in a player over the page; Back or Close stops it. Without the player the link opens the file. */
+(() => { const d = document.getElementById('vplay'); if (!d || typeof d.showModal !== 'function') return;
+  const v = document.getElementById('vplay-v'), cap = document.getElementById('vplay-cap');
+  document.querySelectorAll('.dz-vcard').forEach(a => a.addEventListener('click', e => { e.preventDefault();
+    d.classList.toggle('tall', a.dataset.shape === 'v'); v.poster = a.dataset.poster || ''; v.src = a.getAttribute('href');
+    cap.textContent = a.querySelector('.dz-ct').textContent;
+    d.showModal(); history.pushState(Object.assign({}, history.state, { vp: 1 }), ''); v.play().catch(() => {}); }));
+  document.getElementById('vplay-x').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (history.state && history.state.vp) history.back(); });
+  addEventListener('popstate', () => { if (d.open && !(history.state && history.state.vp)) d.close(); });
 })();
