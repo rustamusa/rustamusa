@@ -413,6 +413,9 @@ figcaption.note,.cap{text-transform:none;letter-spacing:.01em;font-size:.9rem}
 
 /* ---------- what the owners say ---------- */
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.words.vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vals-h{font:var(--t-h2,600 1.6rem/1.15 var(--sans));letter-spacing:-.03em;margin:clamp(36px,4.5vw,60px) 0 clamp(16px,2vw,24px)}
+.vals .word-big{font-size:clamp(1.2rem,1.7vw,1.5rem)!important}
 .word{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,2.2vw,26px);border-radius:var(--r);border:1px solid var(--rule);background:var(--well);min-width:0}
 .word blockquote{font:400 1.0625rem/1.48 var(--sans);letter-spacing:-.012em}
 .word figcaption{margin-top:auto;display:flex;align-items:center;gap:12px}
@@ -620,7 +623,7 @@ dialog.lb::backdrop{background:rgba(var(--veil),.92)}
   .steps li:nth-child(3){padding-left:0;border-left:0}
   .steps li:nth-child(3)::before{display:none}
   .steps li:nth-child(n+3){border-top:1px solid var(--rule)}
-  .words{grid-template-columns:minmax(0,1fr)}
+  .words,.words.vals{grid-template-columns:minmax(0,1fr)}
   .pdc3{grid-template-columns:minmax(0,1fr)}
   .pdc3 > div + div{border-left:0;border-top:1px solid var(--rule)}
   .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2192,6 +2195,13 @@ html:has(dialog.vplay[open]){overflow:hidden}
       <figure class="word"><blockquote><b class="word-big">&ldquo;Best decision I made this year.&rdquo;</b><span class="word-all">&ldquo;He basically runs our whole online side. Built us our own kitchen design tool, and now a customer gets a 3D kitchen and a price in minutes, not days. Best decision I made this year.&rdquo;</span></blockquote><figcaption><a href="#nykhdc">Owner, NY Kitchen &amp; Home Design Center</a></figcaption></figure>
       <figure class="word"><blockquote><b class="word-big">&ldquo;No back and forth.&rdquo;</b><span class="word-all">&ldquo;I send a change, the new drawings come back fast, weights already done, ready for the building. No back and forth.&rdquo;</span></blockquote><figcaption><a href="#cns">Owner, CNS Elevator Cabs</a></figcaption></figure>
       <figure class="word"><blockquote><b class="word-big">&ldquo;Fast, no excuses.&rdquo;</b><span class="word-all">&ldquo;We had zero online. He built lbuildny.com and our social pages from scratch, and now we finally look like a real company. Fast, no excuses.&rdquo;</span></blockquote><figcaption><a href="#lconstruction">Owner, L-Construction Group</a></figcaption></figure>
+    </div>
+    <h2 class="vals-h">What each owner values</h2>
+    <div class="words vals">
+      <figure class="word" id="val-slava"><blockquote><b class="word-big">AI on the sites, and sites that keep getting better</b><span class="word-all">Slava is thankful for the AI assistants on the websites, the sales CRM, the 3D kitchen designer, and for business sites that stay up to date, with plugins updated safely and the sites always getting better.</span></blockquote><figcaption><a href="#strikeforce">Slava, owner, Strike Force</a></figcaption></figure>
+      <figure class="word" id="val-oleg"><blockquote><b class="word-big">A showroom website that runs without an outside developer</b><span class="word-all">Oleg values the AI assistant on the showroom website, the CRM, the 3D kitchen designer, and a site that is kept updated and keeps improving.</span></blockquote><figcaption><a href="#nykhdc">Oleg, NY Kitchen &amp; Home Design Center</a></figcaption></figure>
+      <figure class="word" id="val-steven"><blockquote><b class="word-big">Fast, precise drawings with the weights right</b><span class="word-all">Steven values the speed, drawing sets that are professional and precise, weights calculated correctly, and every detail handled carefully.</span></blockquote><figcaption><a href="#cns">Steven, CNS Elevator Cabs</a></figcaption></figure>
+      <figure class="word" id="val-lubomir"><blockquote><b class="word-big">One person for the whole job, end to end</b><span class="word-all">Lubomir values handing over the whole job: a website built from zero, his social channels and video. Next I'm setting up his ads and working with his first new clients.</span></blockquote><figcaption><a href="#lconstruction">Lubomir, L-Construction Group</a></figcaption></figure>
     </div>
   </div></section>
   <section class="sec tight" id="review-sec"><div class="wrap">

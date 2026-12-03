@@ -413,6 +413,9 @@ figcaption.note,.cap{text-transform:none;letter-spacing:.01em;font-size:.9rem}
 
 /* ---------- what the owners say ---------- */
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.words.vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vals-h{font:var(--t-h2,600 1.6rem/1.15 var(--sans));letter-spacing:-.03em;margin:clamp(36px,4.5vw,60px) 0 clamp(16px,2vw,24px)}
+.vals .word-big{font-size:clamp(1.2rem,1.7vw,1.5rem)!important}
 .word{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,2.2vw,26px);border-radius:var(--r);border:1px solid var(--rule);background:var(--well);min-width:0}
 .word blockquote{font:400 1.0625rem/1.48 var(--sans);letter-spacing:-.012em}
 .word figcaption{margin-top:auto;display:flex;align-items:center;gap:12px}
@@ -620,7 +623,7 @@ dialog.lb::backdrop{background:rgba(var(--veil),.92)}
   .steps li:nth-child(3){padding-left:0;border-left:0}
   .steps li:nth-child(3)::before{display:none}
   .steps li:nth-child(n+3){border-top:1px solid var(--rule)}
-  .words{grid-template-columns:minmax(0,1fr)}
+  .words,.words.vals{grid-template-columns:minmax(0,1fr)}
   .pdc3{grid-template-columns:minmax(0,1fr)}
   .pdc3 > div + div{border-left:0;border-top:1px solid var(--rule)}
   .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
