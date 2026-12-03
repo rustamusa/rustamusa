@@ -259,7 +259,7 @@ const NAV = { cover: 'fixes', results: 'fixes', nykhdc: 'fixes', cns: 'fixes', s
 function mark(id){ const k = NAV[id] || id; $$('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 /* a link is a view (#cns) or any section inside a view (#faq opens About and scrolls there).
    Every page has its own title. Back and Forward return to the place the visitor left. */
-const TITLES = { nykhdc: 'NY Kitchen & Home Design Center', cns: 'CNS Elevator Cabs', strikeforce: 'Strike Force', lconstruction: 'L-Construction Group', withai: 'With AI', teaching: 'Teaching', feedback: 'Feedback', about: 'About', design: 'Renders and drawings', nf: 'Page not found' };
+const TITLES = { nykhdc: 'NY Kitchen & Home Design Center', cns: 'CNS Elevator Cabs', strikeforce: 'Strike Force', lconstruction: 'L-Construction Group', withai: 'With AI', teaching: 'Training', feedback: 'Feedback', about: 'About', design: 'Renders and drawings', nf: 'Page not found' };
 const HOME_TITLE = document.title;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 /* where each step of the history was left, kept for the tab's life */
