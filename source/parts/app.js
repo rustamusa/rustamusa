@@ -506,3 +506,10 @@ document.querySelectorAll('.fc').forEach(fc => {
   sl.forEach((s, i) => s.querySelector('.fc-pic').addEventListener('click', () => openLB(list, i)));
   paint();
 });
+
+/* v22 (12/3): the "Also built" tiles. Each one carries its pictures in data-shots ([key, caption, width, height]);
+   a tap opens them in the picture viewer, first picture first. */
+document.querySelectorAll('.sw[data-shots]').forEach(f => {
+  let list = []; try { list = JSON.parse(f.dataset.shots).map(([k, cap, w, h]) => ({ k, cap, w, h })); } catch (e) {}
+  const b = f.querySelector('.sw-pic'); if (b && list.length) b.addEventListener('click', () => openLB(list, 0));
+});

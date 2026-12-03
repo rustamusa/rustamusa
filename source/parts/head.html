@@ -40,7 +40,7 @@
 :root{
   /* the page */
   --page:#2B1437; --page-hi:#3B1E4A; --page-lo:#1E0C28;
-  --on:#F7EBF5; --on-2:#CBAFD1; --rule:rgba(247,235,245,.18); --rule-2:rgba(247,235,245,.46);
+  --on:#F7EBF5; --on-2:#DCCAE1; --rule:rgba(247,235,245,.18); --rule-2:rgba(247,235,245,.46);
   --accent:#FFB23E; --glow:#FFB23E; --well:rgba(18,5,24,.45); --hero-glow:rgba(255,80,130,.22);
   --btn:#F7EBF5; --btn-hi:#FFFFFF; --btn-on:#2B1437;
   --b1:#F7EBF5; --b2:#FFB23E; --b3:#FF5B3A; --b4:#6B4A72; --b1-on:#2B1437; --b2-on:#2B1437; --b3-on:#2B1437;
@@ -69,7 +69,7 @@
   --t-body:400 1.0625rem/1.55 var(--sans);
   --t-small:500 .9rem/1.4 var(--sans);
   --t-result:700 clamp(3rem,7vw,5.8rem)/.92 var(--sans);
-  --grain:url(assets/img/grain.png);
+  --grain:url(assets/img/grain-soft.png);
   --pad:max(20px,env(safe-area-inset-left,0px));
   --r:20px; --r-sm:12px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -1824,6 +1824,54 @@ html:has(dialog.vplay[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.fc-track{scroll-behavior:auto}.fc-pic img{transition:none}}
 @media print{.fc-nav{display:none!important}.fc-track{overflow:visible;flex-wrap:wrap}.fc-slide{flex-basis:calc(50% - 8px);break-inside:avoid}.fc-pic{box-shadow:none}}
+
+/* ---------- v22 (12/3): the Software heading, the "Also built" pictures, the plan-and-3D pair ----------
+   Lighter second text and half the grain make the words read on the plum. */
+.sw-head{margin-top:clamp(28px,3vw,52px);padding-top:clamp(16px,1.6vw,24px);border-top:1px solid var(--rule)}
+.sw-head h2{margin:0;font:650 clamp(2.25rem,4.4vw,3.5rem)/1 var(--sans);letter-spacing:-.04em;color:var(--on)}
+.sw-head p{margin:12px 0 0;max-width:44ch;font:400 clamp(1.0625rem,1.3vw,1.2rem)/1.45 var(--sans);color:var(--on-2)}
+.sw-head + .fcs{margin-top:clamp(26px,3vw,40px)}
+.swg{margin-top:clamp(40px,5vw,64px)}
+.swg-h{margin:0 0 16px;font:650 clamp(1.5rem,2.4vw,2rem)/1.1 var(--sans);letter-spacing:-.03em;color:var(--on)}
+.swg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(22px,2.4vw,32px) clamp(14px,1.6vw,22px)}
+.sw{margin:0;min-width:0;grid-column:span 4}
+.sw-l:first-child{grid-column:span 7}.sw-l:nth-child(2){grid-column:span 5}
+.sw-pic{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:16px;cursor:zoom-in;background:var(--page-lo);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 26px 50px -32px rgba(0,0,0,.75)}
+.sw-l .sw-pic{height:clamp(280px,30vw,430px)}
+.sw-s .sw-pic{height:clamp(210px,20vw,290px)}
+.sw-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--spring)}
+.sw-n{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;height:32px;min-width:32px;padding:0 10px;justify-content:center;border-radius:999px;background:rgba(30,12,40,.82);color:#fff;font:600 1rem/1 var(--sans);font-style:normal;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sw-n svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.sw-pic:hover img{transform:scale(1.03)}.sw-pic:hover .sw-n{background:var(--glow);color:#1c1018}}
+.sw-pic:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.sw figcaption{display:flex;flex-direction:column;gap:3px;margin-top:14px}
+.sw figcaption b{font:650 1.1875rem/1.25 var(--sans);letter-spacing:-.02em;color:var(--on)}
+.sw figcaption span{font:400 1.0625rem/1.45 var(--sans);color:var(--on-2);text-wrap:pretty}
+.swg-note{margin:22px 0 0;font:400 1rem/1.4 var(--sans);color:var(--on-2)}
+.feature.duo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.duo-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.duo-pics .shot img{aspect-ratio:1158/962;object-fit:cover;object-position:50% 50%}
+.feature.duo figcaption{margin-top:12px}
+.feature h3{font-size:clamp(1.35rem,2vw,1.75rem)}
+.feature p{font-size:1.0625rem;line-height:1.55}
+@media (max-width:1000px){
+  .swg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sw,.sw-l:nth-child(2){grid-column:span 1}.sw-l:first-child{grid-column:1/-1}
+  .sw-s .sw-pic,.sw-l:nth-child(2) .sw-pic{height:clamp(200px,32vw,300px)}
+}
+@media (max-width:640px){
+  .swg-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .sw,.sw-l:first-child,.sw-l:nth-child(2){grid-column:auto}
+  .sw .sw-pic,.sw-l .sw-pic,.sw-s .sw-pic,.sw-l:nth-child(2) .sw-pic{height:auto;aspect-ratio:16/10}
+  .sw-head h2{font-size:2.25rem}
+  .feature.duo{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.sw-pic{box-shadow:none}.sw-n{display:none}.sw .sw-pic{height:auto;aspect-ratio:4/3}}
+.sp-d,.fc-head p,.fc-slide figcaption span,.sw figcaption span,.feature p,.swg-note,.sw-head p,.sub-p,.dz-lede,.shift p,.phead .meta{font-weight:430}
+.sp-d{line-height:1.5}
+/* a business page with a short last row gets no hole: its last project runs across the free columns */
+@media (min-width:641px){.subs.all.wide > .sp:last-child:nth-child(4){grid-column:span 2}.subs.all.wide > .sp:last-child:nth-child(4) .sp-pic{aspect-ratio:33/9}}
+@media (min-width:901px){.subs.all:not(.wide) > .sp:last-child:nth-child(5){grid-column:span 2}.subs.all:not(.wide) > .sp:last-child:nth-child(5) .sp-pic{aspect-ratio:33/9}}
 </style>
 <noscript><style>.deck > .bz{position:relative!important;visibility:visible!important;margin-bottom:28px}
 </style></noscript>
