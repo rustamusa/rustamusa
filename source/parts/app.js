@@ -513,3 +513,20 @@ document.querySelectorAll('.sw[data-shots]').forEach(f => {
   let list = []; try { list = JSON.parse(f.dataset.shots).map(([k, cap, w, h]) => ({ k, cap, w, h })); } catch (e) {}
   const b = f.querySelector('.sw-pic'); if (b && list.length) b.addEventListener('click', () => openLB(list, 0));
 });
+
+/* v23 (12/3): a picture in a business row opens large, with the other pictures of that row.
+   The title under it still leads to the page of that project. */
+document.querySelectorAll('.dz-rows .dz-row').forEach(row => {
+  const cards = [...row.querySelectorAll('a.dz-card')];
+  const all = cards.map(c => {
+    const im = c.querySelector('.dz-cpic img'), m = im && (im.getAttribute('src') || '').match(/assets\/img\/([a-z0-9_-]+)\.webp$/);
+    const t = c.querySelector('.dz-ct'); let cap = '';
+    if (t) { const n = t.cloneNode(true); n.querySelectorAll('.fav').forEach(x => x.remove()); cap = n.textContent.trim(); }
+    return m ? { k: m[1], cap, w: +im.getAttribute('width') || 0, h: +im.getAttribute('height') || 0 } : null;
+  });
+  const list = all.filter(Boolean);
+  cards.forEach((c, i) => {
+    const pic = c.querySelector('.dz-cpic'); if (!pic || !all[i]) return;
+    pic.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openLB(list, list.indexOf(all[i])); });
+  });
+});

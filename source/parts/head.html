@@ -1883,6 +1883,18 @@ html:has(dialog.vplay[open]){overflow:hidden}
 /* a business page with a short last row gets no hole: its last project runs across the free columns */
 @media (min-width:641px){.subs.all.wide > .sp:last-child:nth-child(4){grid-column:span 2}.subs.all.wide > .sp:last-child:nth-child(4) .sp-pic{aspect-ratio:33/9}}
 @media (min-width:901px){.subs.all:not(.wide) > .sp:last-child:nth-child(5){grid-column:span 2}.subs.all:not(.wide) > .sp:last-child:nth-child(5) .sp-pic{aspect-ratio:33/9}}
+
+/* ---------- v23 (12/3): three websites in a row, picture rails on the phone, row pictures that open ---------- */
+.fcs > .swg{margin-top:0}
+.fcs > .swg .fc-head{margin-bottom:16px}
+.dz-rows .dz-cpic{cursor:zoom-in}
+@media (min-width:641px) and (max-width:1000px){.swg-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.swg-grid.three .sw-pic{height:clamp(150px,22vw,230px)}}
+@media (max-width:640px){
+  .swg-grid,.swg-grid.three{display:flex;gap:14px;margin:0 -4px;padding:4px 4px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .swg-grid::-webkit-scrollbar{display:none}
+  .swg-grid > .sw{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+}
+@media print{.swg-grid,.swg-grid.three{display:grid;overflow:visible}}
 </style>
 <noscript><style>.deck > .bz{position:relative!important;visibility:visible!important;margin-bottom:28px}
 </style></noscript>
